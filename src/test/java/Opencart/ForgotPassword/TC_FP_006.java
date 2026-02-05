@@ -1,0 +1,34 @@
+package Opencart.ForgotPassword;
+
+import org.openqa.selenium.By;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import Base.BaseTest;
+
+public class TC_FP_006 extends BaseTest{
+	
+	
+	@BeforeMethod
+	public void LoginToApplication () {
+	driver.findElement(By.xpath("//span[text()='My Account']")).click();
+    driver.findElement(By.xpath("//a[text()= 'Login']")).click();
+	
+    driver.findElement(By.xpath("//a[text()='Forgotten Password']")).click();
+	}
+	
+	@Test
+	public void ValidateClickingBackButtonOnTheResetYourPasswordPage () {
+		
+		
+		driver.findElement(By.xpath("//a[text()='Back']")).click();
+
+		Assert.assertTrue(driver.findElement(By.xpath("//h2[text()='Returning Customer']")).isDisplayed());
+
+
+
+		
+	}
+
+}

@@ -1,0 +1,37 @@
+package Opencart.ForgotPassword;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import Base.BaseTest;
+
+public class TC_FP_009 extends BaseTest{
+	
+	@BeforeMethod
+	public void LoginToApplication () {
+	driver.findElement(By.xpath("//span[text()='My Account']")).click();
+    driver.findElement(By.xpath("//a[text()= 'Login']")).click();
+	
+    driver.findElement(By.xpath("//a[text()='Forgotten Password']")).click();
+	}
+	
+	@Test
+	public void ValidateEnteringInvalidFormatEmailAddressIntoTheEMailAddressFieldOfForgottenPasswordpage () {
+		
+		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+		driver.findElement(By.id("input-email")).sendKeys("gyan@.com");
+		
+		driver.findElement(By.xpath("//input[@value='Continue']")).click();
+		
+		Assert.assertTrue(wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='alert alert-danger alert-dismissible']"))).isDisplayed());
+		
+		
+	}
+
+}
